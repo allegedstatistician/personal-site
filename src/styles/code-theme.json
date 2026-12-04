@@ -1,0 +1,19 @@
+{
+  "name": "paper-mono",
+  "type": "light",
+  "colors": { "editor.background": "#efede6", "editor.foreground": "#1f1e1c" },
+  "tokenColors": [
+    { "settings": { "foreground": "#1f1e1c" } },
+    {
+      "scope": ["comment", "punctuation.definition.comment", "string.quoted.docstring", "string.quoted.docstring.multi"],
+      "settings": { "foreground": "#6a675f", "fontStyle": "italic" }
+    },
+    {
+      "scope": ["keyword", "storage", "storage.type", "storage.modifier", "keyword.control", "keyword.operator.word",
+                "keyword.operator.logical.python", "constant.language", "variable.language.self", "support.type.primitive"],
+      "settings": { "fontStyle": "bold" }
+    },
+    { "scope": ["string", "string.quoted", "constant.character.escape"], "settings": { "foreground": "#4d4b47" } },
+    { "scope": ["constant.numeric"], "settings": { "foreground": "#3b3a37" } }
+  ]
+}
