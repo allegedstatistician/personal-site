@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ink from '../../components/Ink.astro';
+import mountain from '../../assets/ink/mountain.webp';
+import { getPosts, shortDate } from '../../lib';
+
+const posts = await getPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+---
+<Base title="Writing" description="Essays and notes, newest first.">
+  <Ink slot="ink" image={mountain} />
+  <main id="main" class="col">
+    <h1 class="ix-h1">Writing</h1>
+    <p class="ix-lede">Essays and notes, newest first. Also by <a href="/rss.xml">RSS</a>.</p>
+    {years.map((y) => (
+      <section aria-labelledby={`y${y}`}>
+        <h2 class="ix-year" id={`y${y}`}>{y}</h2>
+        <ol class="ix-list">
+          {posts.filter((p) => p.data.date.getUTCFullYear() === y).map((p) => (
+            <li class="ix-item">
+              <a href={`/writing/${p.id}/`}>{p.data.title}</a>
+              <time class="ix-date" datetime={p.data.date.toISOString().slice(0, 10)}>{shortDate(p.data.date)}</time>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </main>
+</Base>

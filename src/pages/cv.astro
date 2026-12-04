@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Ink from '../components/Ink.astro';
+import mountain from '../assets/ink/mountain.webp';
+---
+<Base title="CV">
+  <Ink slot="ink" image={mountain} />
+  <main id="main" class="col">
+    <h1 class="post-h1 cv-h1">CV</h1>
+    <div class="prose">
+      <p>[Either your CV as text here, or one line and a link to the PDF. To use a PDF, put it at <code>public/cv.pdf</code> and keep this link.]</p>
+      <p><a href="/cv.pdf">Download the PDF</a></p>
+    </div>
+  </main>
+</Base>
+<style>
+  .cv-h1 { margin-top: 120px; }
+  @media (max-width: 640px) { .cv-h1 { margin-top: 300px; } }
+</style>

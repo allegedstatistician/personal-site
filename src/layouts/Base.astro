@@ -1,0 +1,58 @@
+---
+// Every page: head, header, footer. No client-side JavaScript anywhere.
+// Fonts are self-hosted, Latin subset only; browsers fetch a weight only when a page uses it.
+import '@fontsource/spectral/latin-300.css';
+import '@fontsource/spectral/latin-400.css';
+import '@fontsource/spectral/latin-500.css';
+import '@fontsource/spectral/latin-300-italic.css';
+import '@fontsource/spectral/latin-400-italic.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400-italic.css';
+import '../styles/site.css';
+import { SITE } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  bodyClass?: string;
+}
+const { title, description = SITE.description, bodyClass } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={path.startsWith('/writing/') && path !== '/writing/' ? 'article' : 'website'} />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot name="ink" />
+    <div class={bodyClass === 'is-landing' ? 'landing' : undefined}>
+      <header class="top">
+        <a class="top-name" href="/">{SITE.name}</a>
+        <nav class="top-nav" aria-label="Main">
+          {SITE.nav.map((n) => (
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </header>
+      <slot />
+      <footer class="foot">
+        {SITE.elsewhere.map((l) => <a href={l.href}>{l.label}</a>)}
+      </footer>
+    </div>
+  </body>
+</html>

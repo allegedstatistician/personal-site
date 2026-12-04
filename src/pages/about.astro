@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Ink from '../components/Ink.astro';
+import mountain from '../assets/ink/mountain.webp';
+---
+<Base title="About">
+  <Ink slot="ink" image={mountain} />
+  <main id="main" class="col">
+    <h1 class="post-h1 about-h1">About</h1>
+    <div class="prose">
+      <p>[A few paragraphs in your own words: what you do, what you write about here, and what you’d like to hear from readers about.]</p>
+      <p>[How to reach you, if not by the links at the bottom of the page.]</p>
+      <h2>The art</h2>
+      <p>[Optional. A line on the ink paintings: they’re drawn in code, one per post, and the scripts are in the site’s repository.]</p>
+    </div>
+  </main>
+</Base>
+<style>
+  .about-h1 { margin-top: 120px; }
+  @media (max-width: 640px) { .about-h1 { margin-top: 300px; } }
+</style>

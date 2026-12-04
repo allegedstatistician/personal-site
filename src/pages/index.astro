@@ -1,0 +1,19 @@
+---
+// The landing: the Analytical Engine as a plate with a caption. No lists; the nav carries them.
+// Daniel plans to redesign this page; the rest of the site doesn't depend on it.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import engine from '../assets/ink/engine.webp';
+import { SITE } from '../site';
+---
+<Base bodyClass="is-landing">
+  <main id="main" class="plate-wrap" style="display:contents">
+    <h1 class="sr-only">{SITE.name}</h1>
+    <figure class="plate">
+      <div class="plate-ink">
+        <Image src={engine} alt="" widths={[800, 1200, 1600, 2000]} sizes="(max-width: 640px) 160vw, 70vw" quality={80} loading="eager" fetchpriority="high" />
+      </div>
+      <figcaption>{SITE.landing.caption}</figcaption>
+    </figure>
+  </main>
+</Base>

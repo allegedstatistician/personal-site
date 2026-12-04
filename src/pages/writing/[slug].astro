@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ink from '../../components/Ink.astro';
+import fallbackInk from '../../assets/ink/mountain.webp';
+import { getPosts, longDate } from '../../lib';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, older: posts[i + 1] } }));
+}
+const { post, older } = Astro.props;
+const { Content } = await render(post);
+const { title, dek, date, ink } = post.data;
+---
+<Base title={title} description={dek}>
+  <Ink slot="ink" image={ink?.image ?? fallbackInk} position={ink?.position} fade />
+  <main id="main" class="col">
+    <article>
+      <p class="post-date"><time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time></p>
+      <h1 class="post-h1">{title}</h1>
+      {dek && <p class="post-dek">{dek}</p>}
+      <div class="prose"><Content /></div>
+    </article>
+    {older && <p class="older">Older<br /><a href={`/writing/${older.id}/`}>{older.data.title}</a></p>}
+  </main>
+</Base>
